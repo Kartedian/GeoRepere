@@ -1,0 +1,46 @@
+# CMS de présentation du projet Temps Libre (WordPress).
+# Indépendant de l'application Symfony : WordPress exige MySQL/MariaDB, l'appli reste sur PostgreSQL.
+x-db-env: &db-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-wordpress}
+
+x-wp-volumes: &wp-volumes
+  - wp:/var/www/html
+  - ./theme:/var/www/html/wp-content/themes/temps-libre
+  - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:-wordpress}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6-php8.3-apache
+    ports:
+      - "${CMS_PORT:-8081}:80"
+    environment: *db-env
+    volumes: *wp-volumes
+    depends_on:
+      - db
+
+  # Outil en ligne de commande, lancé à la demande par installer.sh
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [outils]
+    user: "33:33"
+    environment: *db-env
+    volumes: *wp-volumes
+    depends_on:
+      - wordpress
+
+volumes:
+  db:
+  wp:
