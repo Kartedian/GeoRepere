@@ -5,7 +5,7 @@ CREATE TABLE utilisateur (
     prenom VARCHAR(100) NOT NULL,
     username VARCHAR(50) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    mail VARCHAR(150) NOT NULL UNIQUE,
+    email VARCHAR(150) NOT NULL UNIQUE,
     telephone VARCHAR(25),
     role VARCHAR(30) DEFAULT 'utilisateur',
     date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
