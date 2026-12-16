@@ -1,8 +1,8 @@
 -- 1. Utilisateurs
-INSERT INTO utilisateur (nom, prenom, username, password_hash, mail, telephone, role) VALUES
-('admin', ' admin', 'admin', 'admin', 'admin@exemple.fr', '0612345678', 'admin'),
-('Martin', 'Lucas', 'lmartin', '$2y$10$ExempleHashSecurise0987654321fedcba', 'lucas.martin@exemple.fr', '0623456789', 'utilisateur'),
-('Bernard', 'Emma', 'ebernard', '$2y$10$ExempleHashSecuriseabcdef1234567890', 'emma.bernard@exemple.fr', NULL, 'utilisateur');
+INSERT INTO utilisateur (username, password_hash, email, telephone, role) VALUES
+('admin', ' admin', 'admin@exemple.fr', '0612345678', 'admin'),
+('Martin', 'Lucas', 'lmartin@exemple.fr', '0623456789', 'utilisateur'),
+('Bernard', 'Emma', 'ebernard@exemple.fr', NULL, 'utilisateur');
 
 -- 2. Catégories
 INSERT INTO categorie (libelle, id_utilisateur) VALUES

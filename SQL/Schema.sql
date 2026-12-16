@@ -1,8 +1,15 @@
+DROP TABLE IF EXISTS evenement CASCADE;
+DROP TABLE IF EXISTS groupe_utilisateur CASCADE;
+DROP TABLE IF EXISTS groupe_poi CASCADE;
+DROP TABLE IF EXISTS groupe CASCADE;
+DROP TABLE IF EXISTS point_interet CASCADE;
+DROP TABLE IF EXISTS categorie CASCADE;
+DROP TABLE IF EXISTS utilisateur CASCADE;
+
+
 -- 1. Table utilisateur
 CREATE TABLE utilisateur (
     id_utilisateur SERIAL PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
-    prenom VARCHAR(100) NOT NULL,
     username VARCHAR(50) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,

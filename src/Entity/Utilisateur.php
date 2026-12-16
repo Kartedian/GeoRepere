@@ -19,17 +19,12 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 180)]
     private ?string $id_utilisateur = null;
 
-    #[ORM\Column(length: 180)]
-    private string $nom;
-
-    #[ORM\Column(length: 180)]
-    private string $prenom;
 
     #[ORM\Column(length: 180)]
     private string $username;
 
     #[ORM\Column(length: 180)]
-    private string $mail;
+    private string $email;
 
     #[ORM\Column(length: 180)]
     private string $telephone;
@@ -112,6 +107,62 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+
+    public function getUsername(): string
+    {
+        return $this->username;
+    }
+
+    public function setUsername(string $username): static
+    {
+        $this->username = $username;
+
+        return $this;
+    }
+
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
+    public function getTelephone(): string
+    {
+        return $this->telephone;
+    }
+
+    public function setTelephone(string $telephone): static
+    {
+        $this->telephone = $telephone;
+
+        return $this;
+    }
+
+
+    public function getDateCreation(): DateTimeImmutable
+    {
+        return $this->date_creation;
+    }
+
+    public function setDateCreation(DateTimeImmutable $date_creation): static
+    {
+        $this->date_creation = $date_creation;
+
+        return $this;
+    }
+
+
+    
+
 
     /**
      * Ensure the session doesn't contain actual password hashes by CRC32C-hashing them, as supported since Symfony 7.3.
