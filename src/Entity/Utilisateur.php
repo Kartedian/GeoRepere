@@ -2,75 +2,126 @@
 
 namespace App\Entity;
 
+use App\Repository\UtilisateurRepository;
 use DateTimeImmutable;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
-class Utilisateur
+#[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_ID_UTILISATEUR', fields: ['id_utilisateur'])]
+class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
-    private string $id_utilisateur;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 180)]
+    private ?string $id_utilisateur = null;
+
+    #[ORM\Column(length: 180)]
     private string $nom;
+
+    #[ORM\Column(length: 180)]
     private string $prenom;
+
+    #[ORM\Column(length: 180)]
     private string $username;
-    private string $password_hash;
-    private string $email;
+
+    #[ORM\Column(length: 180)]
+    private string $mail;
+
+    #[ORM\Column(length: 180)]
     private string $telephone;
-    private string $role;
+
+    #[ORM\Column(length: 180)]
     private DateTimeImmutable $date_creation;
 
-    public function __construct(string $id_utilisateur, string $nom, string $prenom, string $username, string $password_hash, string $email, string $telephone, string $role, DateTimeImmutable $date_creation)
+    /**
+     * @var list<string> The user roles
+     */
+    #[ORM\Column]
+    private array $roles;
+
+    /**
+     * @var string The hashed password
+     */
+    #[ORM\Column]
+    private ?string $password = null;
+
+    public function getId(): ?int
     {
-        $this->id_utilisateur = $id_utilisateur;
-        $this->nom = $nom;
-        $this->prenom = $prenom;
-        $this->username = $username;
-        $this->password_hash = $password_hash;
-        $this->email = $email;
-        $this->telephone = $telephone;
-        $this->role = $role;
-        $this->date_creation = $date_creation;
+        return $this->id;
     }
 
-    public function getIdUtilisateur(): string
+    public function getIdUtilisateur(): ?string
     {
         return $this->id_utilisateur;
     }
 
-    public function getNom(): string
+    public function setIdUtilisateur(string $id_utilisateur): static
     {
-        return $this->nom;
+        $this->id_utilisateur = $id_utilisateur;
+
+        return $this;
     }
 
-    public function getPrenom(): string
+    /**
+     * A visual identifier that represents this user.
+     *
+     * @see UserInterface
+     */
+    public function getUserIdentifier(): string
     {
-        return $this->prenom;
+        return (string) $this->id_utilisateur;
     }
 
-    public function getUsername(): string
+    /**
+     * @see UserInterface
+     */
+    public function getRoles(): array
     {
-        return $this->username;
+        $roles = $this->roles;
+        // guarantee every user at least has ROLE_USER
+        $roles[] = 'ROLE_USER';
+
+        return array_unique($roles);
     }
 
-    public function getPasswordHash(): string
+    /**
+     * @param list<string> $roles
+     */
+    public function setRoles(array $roles): static
     {
-        return $this->password_hash;
+        $this->roles = $roles;
+
+        return $this;
     }
 
-    public function getEmail(): string
+    /**
+     * @see PasswordAuthenticatedUserInterface
+     */
+    public function getPassword(): ?string
     {
-        return $this->email;
+        return $this->password;
     }
 
-    public function getTelephone(): string
+    public function setPassword(string $password): static
     {
-        return $this->telephone;
+        $this->password = $password;
+
+        return $this;
     }
 
-    public function getRole(): string
+    /**
+     * Ensure the session doesn't contain actual password hashes by CRC32C-hashing them, as supported since Symfony 7.3.
+     */
+    public function __serialize(): array
     {
-        return $this->role;
-    }
+        $data = (array) $this;
+        $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
 
-    public function getDateCreation(): DateTimeImmutable
-    {
-        return $this->date_creation;
+        return $data;
     }
 }
