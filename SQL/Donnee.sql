@@ -1,5 +1,5 @@
 -- 1. Utilisateurs
-INSERT INTO utilisateur (username, password_hash, email, telephone, role) VALUES
+INSERT INTO utilisateur (username, password, email, telephone, roles) VALUES
 ('admin', ' admin', 'admin@exemple.fr', '0612345678', 'admin'),
 ('Martin', 'Lucas', 'lmartin@exemple.fr', '0623456789', 'utilisateur'),
 ('Bernard', 'Emma', 'ebernard@exemple.fr', NULL, 'utilisateur');
