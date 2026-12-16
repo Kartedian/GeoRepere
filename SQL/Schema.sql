@@ -23,13 +23,14 @@ CREATE TABLE CATEGORIE (
         FOREIGN KEY (id_utilisateur) REFERENCES UTILISATEUR(id_utilisateur) ON DELETE CASCADE
 );
 
+
 -- 3. Table POINT_INTERET
 CREATE TABLE POINT_INTERET (
     id_poi INT AUTO_INCREMENT PRIMARY KEY,
     id_createur INT NOT NULL,
     id_categorie INT,
     nom VARCHAR(150) NOT NULL,
-    descriptif TEXT,
+    descriptif VARCHAR(255),
     adresse VARCHAR(255),
     date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     longitude DECIMAL(9,6) NOT NULL,
@@ -82,7 +83,7 @@ CREATE TABLE GROUPE_UTILISATEUR (
 CREATE TABLE EVENEMENT (
     id_evenement INT AUTO_INCREMENT PRIMARY KEY,
     id_poi INT NOT NULL,
-    id_utilisateur INT NOT NULL, -- Ajouté (voir note ci-dessous)
+    id_utilisateur INT NOT NULL,
     titre VARCHAR(255) NOT NULL,
     date_debut TIMESTAMP NOT NULL,
     date_fin TIMESTAMP NULL,
