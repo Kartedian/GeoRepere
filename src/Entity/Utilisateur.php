@@ -5,18 +5,17 @@ namespace App\Entity;
 use App\Repository\UtilisateurRepository;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_ID_UTILISATEUR', fields: ['id_utilisateur'])]
+#[UniqueEntity(fields: ['id_utilisateur'], message: 'There is already an account with this id_utilisateur')]
 class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
-
     #[ORM\Column(length: 180)]
     private ?string $id_utilisateur = null;
 
@@ -35,7 +34,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 180)]
     private string $telephone;
 
-    #[ORM\Column(length: 180)]
+    #[ORM\Column(type: 'datetime_immutable')]
     private DateTimeImmutable $date_creation;
 
     /**
@@ -52,7 +51,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getId(): ?int
     {
-        return $this->id;
+        return $this->id_utilisateur;
     }
 
     public function getIdUtilisateur(): ?string
