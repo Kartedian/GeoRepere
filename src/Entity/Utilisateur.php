@@ -44,6 +44,15 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+
+
+    public function __construct()
+    {
+        $this->roles = ['utilisateur'];
+        $this->date_creation = new \DateTimeImmutable();
+    }
+
+
     public function getId(): ?int
     {
         return $this->id_utilisateur;
@@ -161,7 +170,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
 
-    
+
 
 
     /**
