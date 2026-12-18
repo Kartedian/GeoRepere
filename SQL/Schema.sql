@@ -40,6 +40,7 @@ CREATE TABLE point_interet (
     latitude DECIMAL(9,6) NOT NULL,
     date_debut TIMESTAMP NULL,
     date_fin TIMESTAMP NULL,
+    visibilite VARCHAR(10) NOT NULL DEFAULT 'prive' CHECK (visibilite IN ('prive', 'partage', 'public')),
     CONSTRAINT fk_poi_createur
         FOREIGN KEY (id_createur) REFERENCES utilisateur(id_utilisateur) ON DELETE CASCADE,
     CONSTRAINT fk_poi_categorie
@@ -90,6 +91,7 @@ CREATE TABLE evenement (
     titre VARCHAR(255) NOT NULL,
     date_debut TIMESTAMP NOT NULL,
     date_fin TIMESTAMP NULL,
+    visibilite VARCHAR(10) NOT NULL DEFAULT 'prive' CHECK (visibilite IN ('prive', 'partage', 'public')),
     note_perso VARCHAR(255),
     priorite INT DEFAULT 0,
     statut BOOLEAN DEFAULT FALSE,

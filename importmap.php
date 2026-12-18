@@ -37,6 +37,7 @@ return [
     '@popperjs/core' => ['version' => '2.11.8'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'carte' => ['path' => './assets/carte.js', 'entrypoint' => true],
     'bootstrap' => ['version' => '5.3.9'],
     'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
     'leaflet' => ['version' => '1.9.4'],

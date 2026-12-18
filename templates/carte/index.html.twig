@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Carte{% endblock %}
+
+{% block importmap %}{{ importmap(['app', 'carte']) }}{% endblock %}
+
+{% block body %}
+<main class="container-fluid py-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h1 class="h4 m-0">Carte des points</h1>
+        <div class="form-check m-0">
+            <input class="form-check-input" type="checkbox" id="afficher-passes">
+            <label class="form-check-label" for="afficher-passes">Afficher les événements passés</label>
+        </div>
+    </div>
+    <div id="carte" data-url="{{ path('app_carte_points') }}" style="height: 75vh;" class="rounded border"></div>
+    <p id="carte-message" class="text-muted small mt-2" role="status"></p>
+</main>
+{% endblock %}
