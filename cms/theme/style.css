@@ -1,0 +1,60 @@
+/*
+Theme Name: Temps Libre
+Description: CMS de présentation du projet Temps Libre : rapports, présentations, vidéos de démonstration, informations techniques, aides.
+Version: 0.1
+Requires PHP: 8.1
+Text Domain: temps-libre
+*/
+
+:root {
+    --fond: #f7f5f0;
+    --texte: #1d2b2a;
+    --doux: #5b6866;
+    --accent: #1f7a5c;
+    --bord: #dcd8cf;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texte);
+    background: var(--fond);
+    line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+img, video, iframe { max-width: 100%; height: auto; }
+
+.conteneur { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+
+.entete { background: #fff; border-bottom: 1px solid var(--bord); }
+.entete__barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1rem; }
+.logo { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--texte); }
+.menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.menu a { text-decoration: none; color: var(--doux); }
+.menu a:hover, .menu a:focus-visible { color: var(--accent); }
+
+.hero { padding-block: 2rem 1rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; margin: 0 0 1rem; }
+.hero__texte { font-size: 1.15rem; max-width: 60ch; margin: 0 0 1rem; }
+.hero__repo, .hero__equipe { color: var(--doux); margin: 0.25rem 0; }
+code { background: #fff; border: 1px solid var(--bord); border-radius: 4px; padding: 0.1em 0.4em; }
+
+.rubrique { padding-block: 1.5rem; border-top: 1px solid var(--bord); }
+.rubrique__titre { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.rubrique h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+
+.cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.carte a { display: block; height: 100%; padding: 1.25rem; background: #fff; border: 1px solid var(--bord); border-radius: 8px; color: inherit; text-decoration: none; }
+.carte a:hover, .carte a:focus-visible { border-color: var(--accent); }
+.carte h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.carte p { margin: 0.25rem 0 0; }
+.carte__meta { color: var(--doux); font-size: 0.9rem; }
+.vide { color: var(--doux); font-style: italic; }
+
+.titre-page { margin: 2rem 0 1rem; }
+.article { max-width: 75ch; padding-block: 2rem; }
+.article h1 { margin: 0 0 0.25rem; line-height: 1.2; }
+.article__type { margin: 0; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.contenu { margin-top: 1.5rem; }
+
+.pied { margin-top: 3rem; padding-block: 1.5rem; border-top: 1px solid var(--bord); color: var(--doux); font-size: 0.9rem; }
+.pied p { margin: 0.25rem 0; }
